@@ -1,0 +1,329 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary-color: #000; /* colours used throughout the website*/
+    --light-color: #C6C3C6;
+    --dark-color: #111;
+    --text-muted: #333;
+}
+
+body {
+    font-family: 'Old Standard TT', serif;
+    font-size: 16px;
+    line-height: 1.5;  
+    background: #fff; /* base page default background */
+    color: #333;
+    padding-top: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+}
+
+ul {
+    list-style: none; /* removes default point listing */
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* nav header layout */
+.navbar {
+    background: #fff;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    
+    /* keep navbar fixed*/
+    position: sticky;     
+    top: 0;                
+    width: 100%;           
+    z-index: 1000;
+}
+
+.navbar .container {
+
+    display: flex;
+    justify-content: space-between; /* pushes logo left, links right */
+    align-items: center;
+}
+
+.navbar .logo {
+    display: flex;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    align-items: center;
+    margin-right: 30px;
+}
+
+.navbar .logo img {
+    height: 78px;        
+    width: auto;         
+    max-height: none;
+    max-width: none;    
+    display: block;
+}
+
+.navbar .main-menu {
+    display: flex;
+    justify-content: flex-end; /* keeps the navigation to the right */
+}
+
+.navbar .main-menu ul {
+    display: flex;
+    gap: 24px; 
+}
+
+.navbar ul li a {
+    padding: 8px 12px;
+    display: block;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.navbar ul li a:hover {
+    color: var(--light-color);
+}
+
+/* hero banner and main card */
+.hero {
+    padding: 100px 0; 
+
+    /* The hexagon background image is scoped down to fit beneath the header and footer */
+    background-image: url('../images/hexagon.png'); 
+    background-size: cover;          
+    background-position: center;     
+    background-attachment: scroll;
+    background-repeat: no-repeat;    
+}
+
+.hero-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.card {
+    background: #fff;
+    color: #000;
+    border-radius: 12px;
+    padding: 60px 45px;
+    max-width: 750px;       
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); 
+    text-align: center;     
+}
+
+.hero .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.hero .hero-text {
+    width: 90%;
+    margin: 0 auto 30px auto; 
+    color: #444;
+}
+
+/* button layouts */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.btn-primary, .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #333;
+}
+
+.btn {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn:hover {
+    background: var(--light-color);
+}
+
+
+/* about us page */
+.column {
+  float: left;
+  width: 25%;
+}
+
+.row::after {
+    content: "";
+    display: table;
+    clear: both;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.about-block h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+.about-block p {
+    font-size: 1.05rem;
+    color: #444;
+    line-height: 1.7;
+    max-width: 720px;   
+    margin: 0 auto;    
+}
+
+
+/* services page */
+.services-column-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;          
+    text-align: center; 
+    width: 100%;
+    margin-top: 35px;
+}
+
+.service-block h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.service-subtitle {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.service-block p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto; 
+}
+
+.service-bullets {
+    display: inline-block;
+    text-align: left; 
+    list-style-type: disc;
+    margin: 10px auto 0 auto;
+    padding-left: 20px;
+}
+
+.service-bullets li {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+/* utility, typography, footer styles */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.container-sm {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.text-xxl {
+    font-size: 2.5rem; 
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.bg-primary { background: var(--primary-color); color: #fff; }
+.bg-light { background: var(--light-color); color: #333; }
+.bg-dark { background: var(--dark-color); color: #fff; }
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: transparent; 
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: #ccc; 
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;          
+    max-width: 500px; 
+    width: 100%;
+    margin: 25px auto 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px; 
+    font-family: inherit; /* inherits 'Old Standard TT' font style */
+    font-size: 1rem;
+    background-color: #fafafa;
+    transition: all 0.25s ease;
+}
+
+/* accent highlights when a user clicks on an input field box */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form .btn-primary {
+    cursor: pointer;
+    width: 100%;          /* stretches btn across form width */
+    border: none;
+    margin-top: 5px;
+}
+
+#form-status {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
